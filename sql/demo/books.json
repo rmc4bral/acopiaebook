@@ -1,0 +1,53 @@
+[
+ {
+  "slug": "manual-de-lectura-lenta",
+  "title": "Manual de lectura lenta",
+  "subtitle": "Ensayos breves sobre leer sin apuro",
+  "author": "Inés Aranda",
+  "category": "Ensayo",
+  "language": "Español",
+  "published_at": "2025-03-14",
+  "publisher": "Acopia Ediciones",
+  "keywords": "lectura,hábitos,atención,ensayo",
+  "price": 4900,
+  "featured": 1,
+  "description": "Una serie de ensayos cortos sobre el arte de leer despacio: subrayar, volver atrás, copiar una frase en el margen y dejar que un libro nos cambie el ritmo del día.",
+  "pages": 5,
+  "pdf": "manual-de-lectura-lenta.pdf",
+  "cover": "manual-de-lectura-lenta.jpg"
+ },
+ {
+  "slug": "cartografia-del-viento",
+  "title": "Cartografía del viento",
+  "subtitle": "Relatos",
+  "author": "Tomás Lerena",
+  "category": "Narrativa",
+  "language": "Español",
+  "published_at": "2024-09-02",
+  "publisher": "Acopia Ediciones",
+  "keywords": "relatos,llanura,viaje,memoria",
+  "price": 6200,
+  "featured": 1,
+  "description": "Relatos que suceden donde el horizonte es una línea recta: estaciones abandonadas, caminos de tierra y personajes que aprenden a leer el viento.",
+  "pages": 4,
+  "pdf": "cartografia-del-viento.pdf",
+  "cover": "cartografia-del-viento.jpg"
+ },
+ {
+  "slug": "pequena-guia-de-estrellas",
+  "title": "Pequeña guía de estrellas",
+  "subtitle": "Para mirar el cielo desde el campo",
+  "author": "Clara Vidal",
+  "category": "Divulgación",
+  "language": "Español",
+  "published_at": "2023-06-21",
+  "publisher": "Acopia Ediciones",
+  "keywords": "astronomía,cielo,naturaleza,divulgación",
+  "price": 0,
+  "featured": 0,
+  "description": "Una guía breve y gratuita para reconocer constelaciones del hemisferio sur a simple vista, sin telescopio y sin apuro.",
+  "pages": 4,
+  "pdf": "pequena-guia-de-estrellas.pdf",
+  "cover": "pequena-guia-de-estrellas.jpg"
+ }
+]

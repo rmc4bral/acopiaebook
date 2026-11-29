@@ -1,0 +1,12 @@
+# secretos y datos del servidor
+api/config.php
+storage/*.sqlite*
+storage/pdfs/*
+!storage/pdfs/.gitkeep
+uploads/covers/*
+!uploads/covers/.gitkeep
+# desarrollo
+frontend/node_modules/
+node_modules/
+.DS_Store
+*.log
