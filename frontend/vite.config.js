@@ -3,10 +3,12 @@ import react from '@vitejs/plugin-react'
 
 // El build se publica en la raíz del repositorio: así la integración Git de Hostinger
 // despliega el sitio listo (index.html + assets/ + api/) sin pasos extra.
-export default defineConfig({
+// `npm run build:pages` genera la vista previa para GitHub Pages en /docs (API simulada en el navegador).
+export default defineConfig(({ mode }) => ({
+  base: mode === 'pages' ? './' : '/',
   plugins: [react()],
   build: {
-    outDir: '..',
+    outDir: mode === 'pages' ? '../docs' : '..',
     emptyOutDir: false,
     assetsDir: 'assets',
     chunkSizeWarningLimit: 1600,
@@ -17,4 +19,4 @@ export default defineConfig({
       '/uploads': 'http://localhost:8000',
     },
   },
-})
+}))

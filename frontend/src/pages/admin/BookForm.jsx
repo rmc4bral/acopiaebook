@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { api } from '../../lib/api'
+import { Link, useNavigate } from 'react-router-dom'
+import { api, PREVIEW } from '../../lib/api'
 import { useApp } from '../../lib/app'
 import Icon from '../../components/Icon'
 import BookCover from '../../components/BookCover'
@@ -74,8 +74,18 @@ export default function BookForm({ id }) {
     if (pdf) fd.append('pdf', pdf)
     if (cover?.file) fd.append('cover', cover.file)
     if (cover?.data) fd.append('cover_data', cover.data)
-    // XHR para mostrar progreso de subida
     setBusy(true); setProgress(0)
+    const done = (r) => {
+      toast(r.warning || 'Libro guardado.', r.warning ? 'info' : 'ok')
+      nav(`/admin/libros/${r.book.id}`, { replace: true })
+      setPdf(null); setCover(null); setHasPdf(hasPdf || !!pdf)
+      setF((x) => ({ ...x, id: r.book.id, slug: r.book.slug, status: r.book.status }))
+    }
+    if (PREVIEW) {
+      api('admin/books/save', { method: 'POST', form: fd }).then(done).catch((ex) => toast(ex.message, 'error')).finally(() => setBusy(false))
+      return
+    }
+    // XHR para mostrar progreso de subida
     const xhr = new XMLHttpRequest()
     xhr.open('POST', '/api/?r=admin/books/save')
     xhr.setRequestHeader('X-Acopia', '1')
@@ -85,10 +95,7 @@ export default function BookForm({ id }) {
       let r = {}
       try { r = JSON.parse(xhr.responseText) } catch { /* vacío */ }
       if (xhr.status >= 400) { toast(r.error || 'No se pudo guardar.', 'error'); return }
-      toast(r.warning || 'Libro guardado.', r.warning ? 'info' : 'ok')
-      nav(`/admin/libros/${r.book.id}`, { replace: true })
-      setPdf(null); setCover(null); setHasPdf(hasPdf || !!pdf)
-      setF((x) => ({ ...x, id: r.book.id, slug: r.book.slug, status: r.book.status }))
+      done(r)
     }
     xhr.onerror = () => { setBusy(false); toast('Error de conexión al subir.', 'error') }
     xhr.send(fd)
@@ -135,8 +142,8 @@ export default function BookForm({ id }) {
         <Toggle label="Destacado" hint="Aparece primero en la tienda" checked={f.featured} onChange={set('featured')} />
         <div className="form-actions span-2">
           <Button loading={busy} icon="check">{f.id ? 'Guardar cambios' : 'Crear libro'}</Button>
-          {f.id > 0 && f.status === 'published' && <a className="btn btn-quiet" href={`/libro/${f.slug}`} target="_blank" rel="noreferrer"><span>Ver en la tienda</span></a>}
-          {f.id > 0 && <a className="btn btn-quiet" href={`/leer/${f.id}`}><span>Probar lector</span></a>}
+          {f.id > 0 && f.status === 'published' && <Link className="btn btn-quiet" to={`/libro/${f.slug}`}><span>Ver en la tienda</span></Link>}
+          {f.id > 0 && <Link className="btn btn-quiet" to={`/leer/${f.id}`}><span>Probar lector</span></Link>}
           {f.id > 0 && <ConfirmButton onConfirm={del}>Eliminar</ConfirmButton>}
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { api } from '../lib/api'
+import { api, appLink } from '../lib/api'
 import { useApp } from '../lib/app'
 import { Button, Field, Segmented, Sheet } from '../components/ui'
 import { FREQ, icsFor, parse, saveLocal } from './reminders'
@@ -42,7 +42,7 @@ export default function ReminderSheet({ open, onClose, book, rule, onSaved }) {
     } catch (e) { toast(e.message, 'error') } finally { setBusy(false) }
   }
   const calendar = () => {
-    const blob = new Blob([icsFor(newRule, book, `${window.location.origin}/leer/${book.id}`)], { type: 'text/calendar' })
+    const blob = new Blob([icsFor(newRule, book, appLink(`/leer/${book.id}`))], { type: 'text/calendar' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob); a.download = `leer-${book.slug}.ics`; a.click()
   }

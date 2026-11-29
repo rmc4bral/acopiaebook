@@ -68,7 +68,7 @@ export default function Landing() {
             </motion.div>
           ))}
         </motion.div>
-        <a href="#como" className="hero-scroll faint" aria-label="Ver más"><Icon name="down" size={18} /></a>
+        <button className="hero-scroll faint" aria-label="Ver más" onClick={() => document.getElementById('como')?.scrollIntoView({ behavior: 'smooth' })}><Icon name="down" size={18} /></button>
       </section>
 
       <section className="steps" id="como">

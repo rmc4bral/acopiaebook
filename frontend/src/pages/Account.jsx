@@ -147,7 +147,7 @@ function Profile() {
           {err && <p className="field-error span-2">{err}</p>}
           <div className="form-actions span-2" style={{ marginTop: 0 }}>
             <Button loading={busy}>Guardar cambios</Button>
-            <button type="button" className="btn btn-quiet" onClick={async () => { await logout(); nav('/') }}><Icon name="logout" size={18} /><span>Cerrar sesión</span></button>
+            <button type="button" className="btn btn-quiet" onClick={() => { nav('/'); logout() }}><Icon name="logout" size={18} /><span>Cerrar sesión</span></button>
           </div>
         </form>
       </section>

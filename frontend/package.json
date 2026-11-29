@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "node scripts/clean.mjs && vite build",
     "lint": "oxlint src",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:pages": "node -e \"require('fs').rmSync('../docs',{recursive:true,force:true})\" && vite build --mode pages && node scripts/pages.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jost": "^5.3.0",

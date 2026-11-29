@@ -63,6 +63,8 @@ export default function Login() {
   const [sent, setSent] = useState(false)
 
   useEffect(() => { if (user) nav(next, { replace: true }) }, [user, next, nav])
+  const urlMode = sp.get('m')
+  useEffect(() => { if (urlMode === 'registro') setMode('registro') }, [urlMode])
 
   const onGoogle = async (credential) => {
     try {
@@ -106,6 +108,11 @@ export default function Login() {
         </>
       )}
 
+      {config?.preview && mode !== 'olvide' && (
+        <p className="note-line" style={{ maxWidth: 420, margin: '0 0 24px' }}>
+          Vista previa: los datos quedan guardados solo en este navegador. Administración: <b>admin@acopia.demo</b> · clave <b>acopia-demo</b>
+        </p>
+      )}
       <AnimatePresence mode="wait">
         <motion.form key={mode} onSubmit={submit} className="auth-fields" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.25 }}>
           {sent ? (

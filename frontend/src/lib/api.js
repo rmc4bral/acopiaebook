@@ -1,7 +1,16 @@
 // Cliente de la API PHP (api/index.php?r=ruta)
 const BASE = '/api/'
+/** Vista previa (GitHub Pages): sin PHP, la API corre dentro del navegador. */
+export const PREVIEW = import.meta.env.VITE_PREVIEW === '1'
 
-export async function api(route, { method = 'GET', body, params, form } = {}) {
+/** Enlace absoluto a una ruta de la app (funciona con o sin servidor). */
+export function appLink(path) {
+  return PREVIEW ? `${location.origin}${location.pathname}#${path}` : `${location.origin}${path}`
+}
+
+export async function api(route, options = {}) {
+  if (PREVIEW) return (await import("./mock.js")).mockApi(route, options)
+  const { method = "GET", body, params, form } = options
   const qs = new URLSearchParams({ r: route })
   if (params) for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== null && v !== '') qs.set(k, v)
   const opts = { method, credentials: 'same-origin', headers: {} }
@@ -24,6 +33,10 @@ export async function api(route, { method = 'GET', body, params, form } = {}) {
 }
 
 export const pdfUrl = (bookId) => `${BASE}?r=reader/pdf&book=${bookId}`
+export async function pdfSource(bookId) {
+  if (PREVIEW) return (await import('./mock.js')).mockPdfSource(bookId)
+  return pdfUrl(bookId)
+}
 
 export function money(v, cur = 'ARS') {
   if (!v) return 'Gratis'

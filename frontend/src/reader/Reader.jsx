@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { api, pdfUrl } from '../lib/api'
+import { api, pdfSource } from '../lib/api'
 import { useApp } from '../lib/app'
 import Icon from '../components/Icon'
 import { Mark } from '../components/Logo'
@@ -75,7 +75,9 @@ export default function Reader() {
         setState(s)
         setPage(s.page)
         if (s.reminder) saveLocal(bookId, s.reminder, s.book)
-        doc = await openPdf(pdfUrl(bookId))
+        const src = await pdfSource(bookId)
+        if (!src) throw new Error('El archivo del libro no está disponible.')
+        doc = await openPdf(src)
         const p1 = await doc.getPage(1)
         const vp = p1.getViewport({ scale: 1 })
         setBase({ w: vp.width, h: vp.height })

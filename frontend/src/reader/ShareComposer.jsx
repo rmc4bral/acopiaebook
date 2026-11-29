@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { markSvgString } from '../components/Logo'
 import { Button, Segmented, Sheet, Toggle } from '../components/ui'
 import { useApp } from '../lib/app'
+import { appLink } from '../lib/api'
 
 const FORMATS = {
   story: { w: 1080, h: 1920, label: 'Historia 9:16' },
@@ -28,7 +29,7 @@ function wrap(ctx, text, maxW) {
 }
 
 export function shareLink(book) {
-  return `${window.location.origin}/libro/${book.slug}?ref=frase`
+  return appLink(`/libro/${book.slug}?ref=frase`)
 }
 
 /** Dibuja la imagen de la frase. Fondo transparente por defecto para usar como sticker en historias. */
@@ -103,7 +104,7 @@ async function draw(canvas, { text, book, format, bg, tone, withLink }) {
   ctx.fillText(book.title, pad + 72, y + 50)
 
   if (withLink) {
-    const url = shareLink(book).replace(/^https?:\/\//, '').replace(/\?.*$/, '')
+    const url = shareLink(book).replace(/^https?:\/\//, '').replace(/\?.*$/, '').replace('/#/', '/')
     ctx.font = '500 30px "Jost Variable", Jost, sans-serif'
     ctx.fillStyle = soft
     ctx.fillText('LEELO COMPLETO EN', pad, h - pad - 92)

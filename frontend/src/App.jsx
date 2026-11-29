@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { BrowserRouter, Link, Route, Routes, useNavigate } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Link, Route, Routes, useNavigate } from 'react-router-dom'
 import { AppProvider, useApp } from './lib/app'
 import Shell from './components/Shell'
 import { Spinner, Toasts } from './components/ui'
@@ -9,6 +9,9 @@ import BookDetail from './pages/BookDetail'
 import Login, { ResetPassword } from './pages/Login'
 import Account from './pages/Account'
 import { checkDue } from './reader/reminders'
+import { PREVIEW } from './lib/api'
+
+const Router = PREVIEW ? HashRouter : BrowserRouter
 
 const Reader = lazy(() => import('./reader/Reader'))
 const Admin = lazy(() => import('./pages/admin/Admin'))
@@ -22,7 +25,7 @@ function ReminderWatcher() {
     const tick = () => checkDue((id, r) => {
       toast(`Es tu momento de lectura: «${r.title}».`, 'ok')
       if ('Notification' in window && Notification.permission === 'granted') {
-        const n = new Notification('Acopia · Hora de leer', { body: r.title, icon: '/favicon.svg', tag: `acopia-${id}` })
+        const n = new Notification('Acopia · Hora de leer', { body: r.title, icon: `${import.meta.env.BASE_URL}favicon.svg`, tag: `acopia-${id}` })
         n.onclick = () => { window.focus(); nav(`/leer/${id}`) }
       }
     })
@@ -62,7 +65,7 @@ function NotFound() {
 export default function App() {
   return (
     <AppProvider>
-      <BrowserRouter>
+      <Router>
         <ReminderWatcher />
         <Suspense fallback={<Spinner />}>
           <Routes>
@@ -81,7 +84,7 @@ export default function App() {
           </Routes>
         </Suspense>
         <Toasts />
-      </BrowserRouter>
+      </Router>
     </AppProvider>
   )
 }
